@@ -1,141 +1,401 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scrutini Primo Quadrimestre - IIS Gregorio Mendel</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scrutini 1° Quadrimestre – Gennaio 2026</title>
 <style>
-/* Palette: Verde Smeraldo (#2ecc71), Azzurro Vivace (#3498db) e Arancio Solare (#f39c12) */
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Segoe UI', Roboto, sans-serif;background:#eef2f3;color:#2c3e50;min-height:100vh;padding:20px}
-.container{max-width:1200px;margin:auto;background:white;border-radius:20px;box-shadow:0 15px 35px rgba(46,204,113,0.15);overflow:hidden}
-.header{background:linear-gradient(135deg,#2ecc71,#27ae60);color:white;padding:40px;text-align:center}
-.header h1{font-size:2.5em;margin-bottom:10px;font-weight:800;text-shadow:2px 2px 4px rgba(0,0,0,0.1)}
-.content{padding:40px}
+  :root{
+    --mendel:#1f8f4a;
+    --mendel-dark:#157a3d;
+    --mendel-soft:#e6f7ee;
+    --ink:#0f172a;
+    --muted:#475569;
+    --bg:#f3f6fb;
+    --card:#ffffff;
+    --line:#dbe3ec;
+    --shadow:0 14px 32px rgba(2,6,23,.12);
+    --radius:16px;
+    --danger:#dc2626;
+    --danger-bg:#fff1f2;
+    --ok:#16a34a;
+    --ok-bg:#ecfdf5;
+  }
 
-/* Legenda Vivace */
-.legend-box{background:#fff9e6;border:2px solid #f1c40f;border-radius:12px;padding:20px;margin-bottom:30px;display:flex;gap:30px;flex-wrap:wrap;justify-content:center}
-.legend-item{display:flex;align-items:center;gap:12px;font-size:1em;font-weight:700;color:#d35400}
-.dot{width:20px;height:20px;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans";
+    background:var(--bg);
+    color:var(--ink);
+  }
 
-.info-box{background:#ebf5fb;border-left:6px solid #3498db;padding:25px;margin-bottom:35px;border-radius:8px;line-height:1.7;font-size:1.05em}
-.calendar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px}
-.day-card{background:#ffffff;border:2px solid #f0f4f8;border-radius:15px;padding:25px;transition:0.3s;position:relative}
-.day-card:hover{border-color:#2ecc71;transform:translateY(-5px);box-shadow:0 8px 20px rgba(0,0,0,0.05)}
-.day-title{font-size:1.1em;font-weight:800;color:#27ae60;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid #ebf5fb;text-align:center;text-transform:uppercase;letter-spacing:0.5px}
+  .container{
+    max-width:1200px;
+    margin:26px auto;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
 
-.cdc-button{display:block;width:100%;padding:14px;margin-bottom:10px;background:#2ecc71;color:white;text-decoration:none;border-radius:10px;font-weight:700;text-align:center;transition:0.3s;border:none;font-size:1em;box-shadow:0 4px 0 #27ae60}
-.cdc-button:hover{background:#27ae60;transform:translateY(-2px);box-shadow:0 6px 0 #219150}
-.cdc-button:active{transform:translateY(2px);box-shadow:0 2px 0 #219150}
+  header{
+    padding:22px 26px 18px;
+    background:linear-gradient(135deg,var(--mendel),#34d399);
+    color:#fff;
+    border-bottom:4px solid var(--mendel-dark);
+  }
 
-.short-session{background:#3498db;box-shadow:0 4px 0 #2980b9} /* Azzurro per i 30 min */
-.short-session:hover{background:#2980b9;box-shadow:0 6px 0 #1f6391}
+  h1{
+    margin:0;
+    font-size:1.55rem;
+    font-weight:800;
+    letter-spacing:.2px;
+  }
 
-.time-info{font-size:0.85em;display:block;margin-top:4px;font-weight:500;opacity:0.95}
-.footer{background:#27ae60;padding:30px;text-align:center;color:white;font-size:0.95em;font-weight:500}
+  .sub{
+    margin-top:6px;
+    opacity:.92;
+    font-weight:600;
+  }
+
+  .tools{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    align-items:center;
+    margin-top:14px;
+  }
+
+  .tools span{
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.22);
+    padding:7px 10px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:.9rem;
+  }
+
+  main{
+    padding:22px 24px 26px;
+  }
+
+  .notice{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:14px 16px;
+    margin-bottom:14px;
+    background:#fafbff;
+  }
+
+  .notice strong{
+    display:block;
+    margin-bottom:4px;
+    font-weight:800;
+  }
+
+  .notice.ok{
+    background:var(--ok-bg);
+    border-color:#bbf7d0;
+  }
+
+  .notice.danger{
+    background:var(--danger-bg);
+    border-color:#fecaca;
+  }
+
+  .search{
+    margin:14px 0 18px;
+    display:flex;
+    justify-content:flex-start;
+  }
+
+  .search input{
+    width:min(520px, 100%);
+    padding:10px 12px;
+    border-radius:12px;
+    border:1px solid #d1d5db;
+    font-size:1rem;
+    outline:none;
+    background:#fff;
+  }
+
+  .search input:focus{
+    border-color:#86efac;
+    box-shadow:0 0 0 4px rgba(34,197,94,.16);
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(340px, 1fr));
+    gap:16px;
+  }
+
+  .day{
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:14px;
+    background:#fff;
+  }
+
+  .day h2{
+    margin:0 0 10px;
+    font-size:1.05rem;
+    font-weight:850;
+    text-transform:capitalize;
+  }
+
+  .event{
+    border:1px solid #e5e7eb;
+    border-radius:14px;
+    padding:10px 12px;
+    margin-bottom:10px;
+    background:#fff;
+    position:relative;
+  }
+
+  .event:last-child{margin-bottom:0}
+
+  .event::before{
+    content:"";
+    position:absolute;
+    left:0; top:0; bottom:0;
+    width:4px;
+    background:linear-gradient(135deg,var(--mendel),#34d399);
+    border-top-left-radius:14px;
+    border-bottom-left-radius:14px;
+  }
+
+  .event.overlap{
+    background:var(--danger-bg);
+    border-color:#fecaca;
+  }
+
+  .event.overlap::before{background:var(--danger)}
+
+  .who{font-weight:850}
+  .time{color:var(--muted);font-size:.95rem;margin-top:2px}
+
+  .actions a{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    margin-top:10px;
+    padding:9px 12px;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--mendel),#34d399);
+    color:#fff;
+    text-decoration:none;
+    font-weight:800;
+    font-size:.92rem;
+    border:1px solid rgba(0,0,0,.02);
+    transition:filter .12s ease, transform .12s ease;
+  }
+
+  .actions a:hover{
+    filter:brightness(.95);
+    transform:translateY(-1px);
+  }
+
+  footer{
+    padding:14px 18px;
+    background:#f8fafc;
+    border-top:1px solid var(--line);
+    color:var(--muted);
+    font-size:.9rem;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  @media (max-width:560px){
+    .container{margin:14px}
+    header{padding:18px 18px 16px}
+    main{padding:18px}
+    h1{font-size:1.35rem}
+  }
+
+  /* Day color palette (cycles by weekday) */
+  .day[data-day="1"] .actions a{background:linear-gradient(135deg,#1f8f4a,#22c55e);} /* Monday */
+  .day[data-day="2"] .actions a{background:linear-gradient(135deg,#2563eb,#60a5fa);} /* Tuesday */
+  .day[data-day="3"] .actions a{background:linear-gradient(135deg,#7c3aed,#a78bfa);} /* Wednesday */
+  .day[data-day="4"] .actions a{background:linear-gradient(135deg,#d97706,#fbbf24);} /* Thursday */
+  .day[data-day="5"] .actions a{background:linear-gradient(135deg,#be123c,#fb7185);} /* Friday */
+
+
+/* === Stronger day differentiation === */
+.day[data-day="1"]{border-top:6px solid #1f8f4a;background:#f1fbf6;}
+.day[data-day="2"]{border-top:6px solid #2563eb;background:#f1f5ff;}
+.day[data-day="3"]{border-top:6px solid #7c3aed;background:#f6f2ff;}
+.day[data-day="4"]{border-top:6px solid #d97706;background:#fff7ed;}
+.day[data-day="5"]{border-top:6px solid #be123c;background:#fff1f2;}
+
+.day[data-day="1"] .actions a{background:linear-gradient(135deg,#1f8f4a,#22c55e);}
+.day[data-day="2"] .actions a{background:linear-gradient(135deg,#2563eb,#60a5fa);}
+.day[data-day="3"] .actions a{background:linear-gradient(135deg,#7c3aed,#a78bfa);}
+.day[data-day="4"] .actions a{background:linear-gradient(135deg,#d97706,#fbbf24);}
+.day[data-day="5"] .actions a{background:linear-gradient(135deg,#be123c,#fb7185);}
+
 </style>
 </head>
 <body>
-
 <div class="container">
-    <div class="header">
-        <h1>📊 Scrutini 1° Quadrimestre</h1>
-        <p>A.S. 2025/2026 – IIS Gregorio Mendel</p>
-    </div>
+<header>
+<h1>Scrutini 1° Quadrimestre – Gennaio 2026</h1>
+<div class="sub">IIS “Gregorio Mendel” · Aula 31 · 19–29 gennaio</div>
+<div class="tools">
+<span>Collegamento a Google Calendar</span>
+<span>Evidenzia sovrapposizioni</span>
+</div>
+</header>
 
-    <div class="content">
-        <div class="legend-box">
-            <div class="legend-item"><div class="dot" style="background:#2ecc71"></div> Sessione Standard (60 min)</div>
-            <div class="legend-item"><div class="dot" style="background:#3498db"></div> Sessione Ridotta (30 min)</div>
-        </div>
-
-        <div class="info-box">
-            📍 <strong>Sede:</strong> Aula 31<br>
-            📅 <strong>Termine Quadrimestre:</strong> Venerdì 16 Gennaio<br>
-            ✍️ <strong>Adempimenti:</strong> Inserire voti e assenze entro 2 giorni dallo scrutinio
-        </div>
-
-        <div class="calendar-grid">
-            <div class="day-card">
-                <div class="day-title">📅 Lunedì 19 Gennaio</div>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+5ST&dates=20260119T150000/20260119T160000&location=Aula+31" target="_blank">5ST <span class="time-info">15:00 - 16:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+5B&dates=20260119T160000/20260119T170000&location=Aula+31" target="_blank">5B <span class="time-info">16:00 - 17:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+2B&dates=20260119T170000/20260119T180000&location=Aula+31" target="_blank">2B <span class="time-info">17:00 - 18:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+1B&dates=20260119T180000/20260119T190000&location=Aula+31" target="_blank">1B <span class="time-info">18:00 - 19:00</span></a>
-            </div>
-
-            <div class="day-card">
-                <div class="day-title">📅 Martedì 20 Gennaio</div>
-                <a class="cdc-button short-session" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+3ST&dates=20260120T150000/20260120T153000&location=Aula+31" target="_blank">3ST <span class="time-info">15:00 - 15:30</span></a>
-                <a class="cdc-button short-session" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+4ST&dates=20260120T153000/20260120T160000&location=Aula+31" target="_blank">4ST <span class="time-info">15:30 - 16:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+3C&dates=20260120T160000/20260120T170000&location=Aula+31" target="_blank">3C <span class="time-info">16:00 - 17:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+4C&dates=20260120T170000/20260120T180000&location=Aula+31" target="_blank">4C <span class="time-info">17:00 - 18:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+5C&dates=20260120T180000/20260120T190000&location=Aula+31" target="_blank">5C <span class="time-info">18:00 - 19:00</span></a>
-            </div>
-
-            <div class="day-card">
-                <div class="day-title">📅 Mercoledì 21 Gennaio</div>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+5A&dates=20260121T150000/20260121T160000&location=Aula+31" target="_blank">5A <span class="time-info">15:00 - 16:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+4A&dates=20260121T160000/20260121T170000&location=Aula+31" target="_blank">4A <span class="time-info">16:00 - 17:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+3A&dates=20260121T170000/20260121T180000&location=Aula+31" target="_blank">3A <span class="time-info">17:00 - 18:00</span></a>
-            </div>
-
-            <div class="day-card">
-                <div class="day-title">📅 Giovedì 22 Gennaio</div>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+3PA&dates=20260122T150000/20260122T160000&location=Aula+31" target="_blank">3PA <span class="time-info">15:00 - 16:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+4PA&dates=20260122T160000/20260122T170000&location=Aula+31" target="_blank">4PA <span class="time-info">16:00 - 17:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+2PA&dates=20260122T170000/20260122T180000&location=Aula+31" target="_blank">2PA <span class="time-info">17:00 - 18:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+1PA&dates=20260122T180000/20260122T190000&location=Aula+31" target="_blank">1PA <span class="time-info">18:00 - 19:00</span></a>
-            </div>
-
-            <div class="day-card">
-                <div class="day-title">📅 Venerdì 23 Gennaio</div>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+4PB&dates=20260123T150000/20260123T160000&location=Aula+31" target="_blank">4PB <span class="time-info">15:00 - 16:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+5PB&dates=20260123T160000/20260123T170000&location=Aula+31" target="_blank">5PB <span class="time-info">16:00 - 17:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+5D&dates=20260123T170000/20260123T180000&location=Aula+31" target="_blank">5D <span class="time-info">17:00 - 18:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+4D&dates=20260123T180000/20260123T190000&location=Aula+31" target="_blank">4D <span class="time-info">18:00 - 19:00</span></a>
-            </div>
-
-            <div class="day-card">
-                <div class="day-title">📅 Lunedì 26 Gennaio</div>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+5SP&dates=20260126T150000/20260126T160000&location=Aula+31" target="_blank">5SP <span class="time-info">15:00 - 16:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+1A&dates=20260126T160000/20260126T170000&location=Aula+31" target="_blank">1A <span class="time-info">16:00 - 17:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+2A&dates=20260126T170000/20260126T180000&location=Aula+31" target="_blank">2A <span class="time-info">17:00 - 18:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+3PB&dates=20260126T180000/20260126T190000&location=Aula+31" target="_blank">3PB <span class="time-info">18:00 - 19:00</span></a>
-            </div>
-
-            <div class="day-card">
-                <div class="day-title">📅 Martedì 27 Gennaio</div>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+1PB&dates=20260127T150000/20260127T160000&location=Aula+31" target="_blank">1PB <span class="time-info">15:00 - 16:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+2PB&dates=20260127T160000/20260127T170000&location=Aula+31" target="_blank">2PB <span class="time-info">16:00 - 17:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+1C&dates=20260127T170000/20260127T180000&location=Aula+31" target="_blank">1C <span class="time-info">17:00 - 18:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+2C&dates=20260127T180000/20260127T190000&location=Aula+31" target="_blank">2C <span class="time-info">18:00 - 19:00</span></a>
-            </div>
-
-            <div class="day-card">
-                <div class="day-title">📅 Mercoledì 28 Gennaio</div>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+4B&dates=20260128T150000/20260128T160000&location=Aula+31" target="_blank">4B <span class="time-info">15:00 - 16:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+3B&dates=20260128T160000/20260128T170000&location=Aula+31" target="_blank">3B <span class="time-info">16:00 - 17:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+3PC&dates=20260128T170000/20260128T180000&location=Aula+31" target="_blank">3PC <span class="time-info">17:00 - 18:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+5PA&dates=20260128T180000/20260128T190000&location=Aula+31" target="_blank">5PA <span class="time-info">18:00 - 19:00</span></a>
-            </div>
-
-            <div class="day-card">
-                <div class="day-title">📅 Giovedì 29 Gennaio</div>
-                <a class="cdc-button short-session" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+3SP&dates=20260129T150000/20260129T153000&location=Aula+31" target="_blank">3SP <span class="time-info">15:00 - 15:30</span></a>
-                <a class="cdc-button short-session" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+4SP&dates=20260129T153000/20260129T160000&location=Aula+31" target="_blank">4SP <span class="time-info">15:30 - 16:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+1PC&dates=20260129T160000/20260129T170000&location=Aula+31" target="_blank">1PC <span class="time-info">16:00 - 17:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+3D&dates=20260129T170000/20260129T180000&location=Aula+31" target="_blank">3D <span class="time-info">17:00 - 18:00</span></a>
-                <a class="cdc-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio+2D&dates=20260129T180000/20260129T190000&location=Aula+31" target="_blank">2D <span class="time-info">18:00 - 19:00</span></a>
-            </div>
-        </div>
-    </div>
-
-    <div class="footer">
-        <p>IIS Gregorio Mendel – Villa Cortese (MI)</p>
-        <p>Circolare n. 101 del 15/12/2025</p>
-    </div>
+<main>
+<div class="notice">
+  <strong>Nota operativa</strong>
+  <div style="margin-top:6px;line-height:1.35">
+    <div><span style="color:#475569;font-weight:700">Termine quadrimestre:</span> <strong>venerdì 16 gennaio</strong></div>
+    <ul style="margin:10px 0 0 18px;padding:0;color:#0f172a">
+      <li style="margin:0">Inserire su ARGO proposte di voto (interi) e assenze totali almeno <strong>2 giorni</strong> prima dello scrutinio.</li>
+    </ul>
+  </div>
 </div>
 
+<div class="notice ok" id="overlapInfo"></div>
+
+<div class="search">
+<input id="q" placeholder="Cerca classe (es. 5PA, 3ST, 2B)…" oninput="render()">
+</div>
+
+<div class="grid" id="grid"></div>
+</main>
+
+<footer>
+<div>IIS “Gregorio Mendel” · Villa Cortese (MI)</div>
+<div>Aggiornamento: dicembre 2025</div>
+</footer>
+</div>
+
+<script>
+const EVENTS=[
+["5ST","20260119T150000","20260119T160000"],
+["5B","20260119T160000","20260119T170000"],
+["2B","20260119T170000","20260119T180000"],
+["1B","20260119T180000","20260119T190000"],
+
+["3ST","20260120T150000","20260120T153000"],
+["4ST","20260120T153000","20260120T160000"],
+["3C","20260120T160000","20260120T170000"],
+["4C","20260120T170000","20260120T180000"],
+["5C","20260120T180000","20260120T190000"],
+
+["5A","20260121T150000","20260121T160000"],
+["4A","20260121T160000","20260121T170000"],
+["3A","20260121T170000","20260121T180000"],
+
+["3PA","20260122T150000","20260122T160000"],
+["4PA","20260122T160000","20260122T170000"],
+["2PA","20260122T170000","20260122T180000"],
+["1PA","20260122T180000","20260122T190000"],
+
+["4PB","20260123T150000","20260123T160000"],
+["5PB","20260123T160000","20260123T170000"],
+["5D","20260123T170000","20260123T180000"],
+["4D","20260123T180000","20260123T190000"],
+
+["5SP","20260126T150000","20260126T160000"],
+["1A","20260126T160000","20260126T170000"],
+["2A","20260126T170000","20260126T180000"],
+["3PB","20260126T180000","20260126T190000"],
+
+["1PB","20260127T150000","20260127T160000"],
+["2PB","20260127T160000","20260127T170000"],
+["1C","20260127T170000","20260127T180000"],
+["2C","20260127T180000","20260127T190000"],
+
+["4B","20260128T150000","20260128T160000"],
+["3B","20260128T160000","20260128T170000"],
+["3PC","20260128T170000","20260128T180000"],
+["5PA","20260128T180000","20260128T190000"],
+
+["3SP","20260129T150000","20260129T153000"],
+["4SP","20260129T153000","20260129T160000"],
+["1PC","20260129T160000","20260129T170000"],
+["3D","20260129T170000","20260129T180000"],
+["2D","20260129T180000","20260129T190000"]
+];
+
+function m(ts){return parseInt(ts.slice(9,11))*60+parseInt(ts.slice(11,13))}
+function time(ts){return ts.slice(9,11)+":"+ts.slice(11,13)}
+function day(ts){
+ const d=new Date(ts.slice(0,4)+"-"+ts.slice(4,6)+"-"+ts.slice(6,8));
+ return d.toLocaleDateString("it-IT",{weekday:"long",day:"2-digit",month:"long"});
+}
+
+function overlaps(){
+ const byDay={};
+ EVENTS.forEach(e=>{
+  const d=e[1].slice(0,8);
+  (byDay[d]??=[]).push(e);
+ });
+ const hits=[];
+ Object.values(byDay).forEach(arr=>{
+  arr.sort((a,b)=>m(a[1])-m(b[1]));
+  for(let i=0;i<arr.length;i++)
+   for(let j=i+1;j<arr.length;j++)
+    if(m(arr[j][1])<m(arr[i][2])) hits.push(arr[i][0]+" / "+arr[j][0]);
+ });
+ return hits;
+}
+
+function render(){
+ const q=document.getElementById("q").value.toLowerCase();
+ const grid=document.getElementById("grid");
+ grid.innerHTML="";
+ const filtered=EVENTS.filter(e=>e[0].toLowerCase().includes(q));
+ const byDay={};
+ filtered.forEach(e=>{
+  const d=e[1].slice(0,8);
+  (byDay[d]??=[]).push(e);
+ });
+
+ Object.keys(byDay).sort().forEach(d=>{
+  const box=document.createElement("div");
+  const wd = new Date(d.slice(0,4)+"-"+d.slice(4,6)+"-"+d.slice(6,8)).getDay();
+  box.className="day";
+  box.setAttribute("data-day", wd);
+  box.innerHTML="<h2>"+day(d)+"</h2>";
+  byDay[d].forEach(e=>{
+   box.innerHTML+=`
+   <div class="event">
+     <div class="who">${e[0]}</div>
+     <div class="time">${time(e[1])}–${time(e[2])}</div>
+     <div class="actions">
+       <a target="_blank"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scrutinio ${e[0]}&dates=${e[1]}/${e[2]}&location=Aula 31 - IIS Gregorio Mendel">
+          Google Calendar
+       </a>
+     </div>
+   </div>`;
+  });
+  grid.appendChild(box);
+ });
+
+ const o=overlaps();
+ const info=document.getElementById("overlapInfo");
+ if(o.length===0){
+  info.classList.remove("danger");
+  info.innerHTML="<strong>Nessuna sovrapposizione</strong>Non risultano scrutini sovrapposti.";
+ }else{
+  info.classList.remove("ok");
+  info.classList.add("danger");
+  info.innerHTML="<strong>Sovrapposizioni rilevate</strong>"+o.join(", ");
+ }
+}
+
+render();
+</script>
 </body>
 </html>
